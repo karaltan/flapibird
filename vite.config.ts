@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(({command}) => {
   return {
@@ -10,6 +11,113 @@ export default defineConfig(({command}) => {
     plugins: [
       react(),
       tailwindcss(),
+      VitePWA({
+        registerType: 'autoUpdate',
+        includeAssets: [
+          'icon.svg',
+          'apple-touch-icon.png',
+          'pwa-192x192.png',
+          'pwa-512x512.png',
+          'pwa-maskable-512x512.png',
+          'screenshot-wide.png',
+          'screenshot-narrow.png',
+        ],
+        manifest: {
+          id: './',
+          name: 'SonarFlap — Ultrasonic Flappy Bird',
+          short_name: 'SonarFlap',
+          description:
+            'Navigate Flappy Bird obstacles by waving your hand at varying distances using a virtual ultrasonic sonar rig, webcam hand tracking, or a real USB HC-SR04 sensor.',
+          lang: 'en',
+          dir: 'ltr',
+          start_url: './',
+          scope: './',
+          display: 'standalone',
+          display_override: ['window-controls-overlay', 'standalone', 'minimal-ui'],
+          orientation: 'any',
+          theme_color: '#0D9488',
+          background_color: '#F4F5F7',
+          categories: ['games', 'entertainment'],
+          prefer_related_applications: false,
+          launch_handler: {
+            client_mode: 'focus-existing',
+          },
+          icons: [
+            {
+              src: './pwa-192x192.png',
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'any',
+            },
+            {
+              src: './pwa-512x512.png',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any',
+            },
+            {
+              src: './pwa-maskable-512x512.png',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'maskable',
+            },
+          ],
+          screenshots: [
+            {
+              src: './screenshot-wide.png',
+              sizes: '1280x720',
+              type: 'image/png',
+              form_factor: 'wide',
+              label: 'SonarFlap Flight Arena and HC-SR04 Ultrasonic Sensor Rig',
+            },
+            {
+              src: './screenshot-narrow.png',
+              sizes: '540x720',
+              type: 'image/png',
+              form_factor: 'narrow',
+              label: 'SonarFlap Mobile Flight Arena',
+            },
+          ],
+        },
+        workbox: {
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          navigateFallback: 'index.html',
+          runtimeCaching: [
+            {
+              urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'google-fonts-cache',
+                expiration: {
+                  maxEntries: 10,
+                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
+              urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'gstatic-fonts-cache',
+                expiration: {
+                  maxEntries: 10,
+                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+          ],
+        },
+        devOptions: {
+          enabled: true,
+          type: 'module',
+        },
+      }),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds, and writes GitHub Pages helper files. Do not remove.

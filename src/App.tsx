@@ -15,6 +15,8 @@ import { GameCanvas } from './components/GameCanvas';
 import { UltrasonicBench } from './components/UltrasonicBench';
 import { HardwareSetupView } from './components/HardwareSetupView';
 import { BestRunsView } from './components/BestRunsView';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { soundEngine } from './utils/sound';
 import {
   BestScores,
@@ -312,8 +314,9 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Right Utility Controls: Tune & Mute */}
+              {/* Right Utility Controls: Install, Tune & Mute */}
               <div className="flex items-center gap-2 shrink-0">
+                <PWAInstallButton />
                 <button
                   type="button"
                   onClick={() => setShowCalibration((v) => !v)}
@@ -504,6 +507,7 @@ export default function App() {
           />
         )}
       </main>
+      <OfflineIndicator />
     </div>
   );
 }
