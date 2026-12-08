@@ -1,0 +1,6 @@
+{
+  "name": "SonarFlap",
+  "description": "Flappy Bird controlled by an ultrasonic distance sensor—wave your hand at varying distances via virtual sonar rig, webcam hand tracking, or a real USB Arduino HC-SR04 sensor.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
