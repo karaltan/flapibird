@@ -1,1 +1,19 @@
-I have built SonarFlap, a Flappy Bird game controlled by an ultrasonic distance sensor. You can fly immediately using the interactive virtual HC-SR04 sonar rig (or by moving your pointer vertically over the arena), switch to live Webcam Hand tracking to wave your real hand in front of your camera, or connect a physical Arduino/ESP32 HC-SR04 sensor over USB using the copy-ready sketch in the Hardware Setup tab. Both Altitude Lock (continuous height mapping) and Wave to Flap (classic gravity) modes are included, with local best scores and flight history saved automatically.
+# SonarFlap — Ultrasonic Sensor Flappy Bird
+
+Ultrasonik mesafe sensörü (sanal HC-SR04 düzeneği, webcam el takibi veya gerçek USB Arduino HC-SR04 sensörü) ile elinizi farklı mesafelerde hareket ettirerek oynanan Flappy Bird oyunu.
+
+## GitHub Pages ile Yayınlama
+
+1. Projeyi GitHub deponuza (`main` veya `master` dalına) push edin.
+2. GitHub deponuzda **Settings → Pages** bölümüne gidin.
+3. **Build and deployment → Source** seçeneğini **GitHub Actions** olarak seçin.
+4. `.github/workflows/deploy.yml` iş akışı otomatik olarak çalışır ve `dist/` çıktısını `https://<kullanici-adi>.github.io/<repo-adi>/` adresinde yayınlar.
+
+> Not: Webcam el takibi ve Web Serial (USB HC-SR04) özellikleri HTTPS gerektirir; GitHub Pages varsayılan olarak HTTPS sağladığı için her ikisi de doğrudan çalışır.
+
+## Yerel Geliştirme
+
+```bash
+npm install
+npm run dev
+```
